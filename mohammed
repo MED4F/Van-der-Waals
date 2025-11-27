@@ -1,0 +1,17 @@
+import numpy as np
+
+a_co2 = 0.3658
+b_co2 = 4.367e-5
+
+T = 300
+P = 50e5
+R = 8.314
+
+A = 1
+B = -(b_co2 + (R * T) / P)
+C = a_co2 / P
+D = -(a_co2 * b_co2) / P
+
+V = np.roots([A, B, C, D])
+
+print("volume :", V)
